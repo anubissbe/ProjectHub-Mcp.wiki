@@ -1,54 +1,58 @@
-# Task Management WebUI Wiki
+<div align="center">
 
-Welcome to the comprehensive documentation for the Task Management WebUI project!
+# 🚀 ProjectHub — MCP Wiki
+
+<p style="font-size: 1.2em; color: #ff6500; font-weight: bold;">
+MCP-Enhanced Project Management Workspace
+</p>
+
+Welcome to the comprehensive documentation for **ProjectHub-Mcp**!
 
 ## 🌟 Overview
 
-Task Management WebUI is a modern, enterprise-grade task management application built with React, TypeScript, and Node.js. It provides a comprehensive solution for project management with multiple views, real-time collaboration, and advanced analytics.
+**ProjectHub-Mcp** is a modern, enterprise-grade project management hub with **MCP (Model Context Protocol)** integration, featuring advanced task tracking, workflow templates, team collaboration, and comprehensive analytics. Built with React 19, TypeScript, and Node.js, it provides a powerful solution for managing projects with a distinctive **black and orange** branded interface.
 
 ## 📚 Documentation Sections
 
-### Getting Started
-- [Quick Installation Guide](Installation-Guide)
-- [Configuration Setup](Configuration-Setup)
-- [First-Time Setup](First-Time-Setup)
-- [Troubleshooting](Troubleshooting)
+### 🎯 Getting Started
+- [📦 Quick Installation Guide](Installation-Guide) - Get up and running in minutes
+- [⚙️ Development Setup](Development-Setup) - Set up your development environment
+- [🐳 Docker Deployment](Production-Deployment) - Deploy with containers
+- [🔧 Troubleshooting](Troubleshooting) - Common issues and solutions
 
-### User Guides
-- [User Interface Overview](User-Interface-Overview)
-- [Task Management](Task-Management)
-- [Project Management](Project-Management)
-- [Analytics Dashboard](Analytics-Dashboard)
-- [Dark Mode & Accessibility](Dark-Mode-Accessibility)
+### 📚 User Guides
+- [🎨 User Interface Overview](User-Interface-Overview) - Navigate the black/orange UI
+- [✅ Task Management](Task-Management) - Master task workflows
+- [📁 Project Management](Project-Management) - Organize your projects
+- [📊 Analytics Dashboard](Analytics-Dashboard) - Track progress and metrics
+- [🌓 Theme & Branding](FAQ) - Customization options
 
-### Development
-- [Development Setup](Development-Setup)
-- [AI Development Tools](AI-Development-Tools)
-- [Architecture Overview](Architecture-Overview)
-- [API Documentation](API-Documentation)
-- [Contributing Guidelines](Contributing-Guidelines)
-- [Testing Guide](Testing-Guide)
+### 💻 Development
+- [🏗️ Architecture Overview](Architecture-Overview) - System design and patterns
+- [🤖 AI Development Tools](AI-Development-Tools) - MCP integration guide
+- [📡 API Documentation](API-Documentation) - RESTful endpoints
+- [🧪 Testing Guide](Development-Setup#testing) - Unit and E2E tests
+- [🤝 Contributing](https://github.com/anubissbe/ProjectHub-Mcp/blob/main/CONTRIBUTING.md) - Join the project
 
-### Deployment
-- [Production Deployment](Production-Deployment)
-- [Docker Configuration](Docker-Configuration)
-- [Environment Variables](Environment-Variables)
-- [Database Setup](Database-Setup)
-- [Security Configuration](Security-Configuration)
+### 🚀 Deployment
+- [🐳 Production Deployment](Production-Deployment) - Container orchestration
+- [🔐 Environment Configuration](Installation-Guide#configuration) - Secrets and settings
+- [💾 PostgreSQL Setup](Architecture-Overview#database) - Database configuration
+- [🛡️ Security Best Practices](FAQ#security) - Secure your deployment
 
-### Advanced Topics
-- [Real-time Features](Real-time-Features)
-- [Custom Integrations](Custom-Integrations)
-- [Performance Optimization](Performance-Optimization)
-- [Backup & Recovery](Backup-Recovery)
-- [Monitoring & Logging](Monitoring-Logging)
+### 🔮 Advanced Topics
+- [⚡ Real-time Updates](Architecture-Overview#websockets) - WebSocket integration
+- [🔌 MCP Server Integration](AI-Development-Tools) - Extend with MCP
+- [📈 Performance Tuning](Troubleshooting#performance) - Optimize for scale
+- [💾 Backup Strategies](FAQ#backup) - Data protection
 
 ## 🚀 Quick Links
 
-- **Live Demo**: [Access the application](http://localhost:5173) (after installation)
-- **GitHub Repository**: [Source Code](https://github.com/anubissbe/task-management-webui)
-- **Latest Release**: [Download v1.0.0](https://github.com/anubissbe/task-management-webui/releases/latest)
-- **Report Issues**: [GitHub Issues](https://github.com/anubissbe/task-management-webui/issues)
+- **🌐 Live Instance**: [http://192.168.1.24:5173](http://192.168.1.24:5173) (Synology deployment)
+- **📦 Container Images**: [ghcr.io/anubissbe/projecthub-mcp](https://github.com/anubissbe/ProjectHub-Mcp/pkgs)
+- **💻 GitHub Repository**: [ProjectHub-Mcp](https://github.com/anubissbe/ProjectHub-Mcp)
+- **🐛 Report Issues**: [GitHub Issues](https://github.com/anubissbe/ProjectHub-Mcp/issues)
+- **☕ Support Development**: [Buy Me A Coffee](https://www.buymeacoffee.com/anubissbe)
 
 ## 💡 Need Help?
 
@@ -66,4 +70,16 @@ Task Management WebUI is a modern, enterprise-grade task management application 
 
 ---
 
-**Last Updated**: June 2025 | **Version**: 1.0.0
+</div>
+
+---
+
+<div align="center">
+
+**Last Updated**: June 2025 | **Version**: 1.0.0 | **Status**: 91.7% Complete
+
+<p style="color: #ff6500; font-weight: bold;">
+🧡 Built with the signature black (#0a0a0a) and orange (#ff6500) theme 🧡
+</p>
+
+</div>
