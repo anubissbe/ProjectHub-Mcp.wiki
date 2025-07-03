@@ -1,28 +1,42 @@
-# 🚀 ProjectHub — MCP
+## 🚀 ProjectHub-MCP Wiki
 
-## 🎯 Getting Started
-- [🏠 Home](Home)
-- [📦 Installation](Installation-Guide)
-- [🔧 Configuration](Development-Setup)
-- [❓ FAQ](FAQ)
+### 🌟 Getting Started
+* [🏠 Home](Home)
+* [📦 Installation Guide](Installation-Guide)
+* [🏠 Synology Deployment](Deployment-Synology)
 
-## 📚 User Guides  
-- [🎨 Interface Overview](User-Interface-Overview)
-- [✅ Task Management](Task-Management)
-- [📁 Project Management](Project-Management)
-- [📊 Analytics](Analytics-Dashboard)
+### 👤 User Guides
+* [🏠 Dashboard Guide](User-Guide-Dashboard)
+* [📁 Project Management](User-Guide-Projects)
+* [✅ Task Management](User-Guide-Tasks)
+* [📊 Analytics Guide](User-Guide-Analytics)
 
-## 💻 Development
-- [🏗️ Architecture](Architecture-Overview)
-- [🤖 AI Tools](AI-Development-Tools)
-- [📡 API Docs](API-Documentation)
+### 👨‍💻 Developer Docs
+* [📡 API Reference](API-Reference)
+* [🏗️ Architecture Overview](Architecture)
+* [🛠️ Development Setup](Development-Setup)
+* [🤝 Contributing Guide](Contributing)
+* [🧪 Testing Guide](Testing)
 
-## 🚀 Deployment
-- [🐳 Production](Production-Deployment)
-- [🔐 Security](Troubleshooting)
+### 🔧 Administration
+* [👥 User Management](Admin-Users)
+* [🔒 Security Configuration](Admin-Security)
+* [📊 Monitoring & Alerts](Admin-Monitoring)
+* [💾 Backup & Recovery](Admin-Backup)
+
+### 🐳 Deployment
+* [🌐 Deployment Overview](Deployment-Overview)
+* [🐳 Docker Deployment](Deployment-Docker)
+* [☁️ Cloud Deployment](Deployment-Cloud)
+* [🔧 Configuration Guide](Configuration-Guide)
+
+### 🆘 Support
+* [❓ FAQ](FAQ)
+* [🔍 Troubleshooting](Troubleshooting)
+* [📞 Support Channels](Support)
 
 ---
 
-<p align="center" style="color: #ff6500;">
-<strong>🧡 Black & Orange Theme 🧡</strong>
-</p>
+**Version**: 4.7.1  
+**Status**: 🟢 Production Ready  
+**Live Demo**: [http://192.168.1.24:5174](http://192.168.1.24:5174)
