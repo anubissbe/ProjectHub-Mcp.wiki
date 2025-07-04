@@ -11,8 +11,8 @@ This guide will help you install and configure ProjectHub-MCP in various environ
 
 ### One-Command Installation
 ```bash
-# For Synology NAS (Production-Ready)
-ssh -p 2222 Bert@192.168.1.24 'docker stop projecthub-backend projecthub-frontend projecthub-postgres 2>/dev/null; docker rm projecthub-backend projecthub-frontend projecthub-postgres 2>/dev/null; docker network create root_projecthub-network 2>/dev/null; docker run -d --name projecthub-postgres -e POSTGRES_USER=projecthub -e POSTGRES_PASSWORD=projecthub_password -e POSTGRES_DB=projecthub_mcp -p 5433:5432 --network root_projecthub-network postgres:15-alpine && docker run -d --name projecthub-backend -p 3008:3001 -e DATABASE_URL=postgresql://projecthub:projecthub_password@projecthub-postgres:5432/projecthub_mcp -e JWT_SECRET=your-secret-key-here -e CORS_ORIGIN="*" --network root_projecthub-network telkombe/projecthub-backend:complete-v4.7.1 && docker run -d --name projecthub-frontend -p 5174:80 --network root_projecthub-network telkombe/projecthub-frontend:synology-v2'
+# For Production Server
+ssh username@your-server-ip 'docker stop projecthub-backend projecthub-frontend projecthub-postgres 2>/dev/null; docker rm projecthub-backend projecthub-frontend projecthub-postgres 2>/dev/null; docker network create root_projecthub-network 2>/dev/null; docker run -d --name projecthub-postgres -e POSTGRES_USER=projecthub -e POSTGRES_PASSWORD=projecthub_password -e POSTGRES_DB=projecthub_mcp -p 5433:5432 --network root_projecthub-network postgres:15-alpine && docker run -d --name projecthub-backend -p 3008:3001 -e DATABASE_URL=postgresql://projecthub:projecthub_password@projecthub-postgres:5432/projecthub_mcp -e JWT_SECRET=your-secret-key-here -e CORS_ORIGIN="*" --network root_projecthub-network telkombe/projecthub-backend:complete-v4.7.1 && docker run -d --name projecthub-frontend -p 5174:80 --network root_projecthub-network telkombe/projecthub-frontend:latest'
 
 # For Local Development
 git clone https://github.com/anubissbe/ProjectHub-Mcp.git
@@ -49,7 +49,7 @@ docker run -d --name projecthub-backend \
 docker run -d --name projecthub-frontend \
   -p 5174:80 \
   --network projecthub-network \
-  telkombe/projecthub-frontend:synology-v2
+  telkombe/projecthub-frontend:latest
 ```
 
 ### Method 2: Docker Compose
@@ -87,7 +87,7 @@ services:
       - projecthub-network
 
   frontend:
-    image: telkombe/projecthub-frontend:synology-v2
+    image: telkombe/projecthub-frontend:latest
     container_name: projecthub-frontend
     ports:
       - "5174:80"

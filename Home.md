@@ -9,7 +9,7 @@ Welcome to the comprehensive documentation for **ProjectHub-MCP** - the enterpri
 | **🚀 Getting Started** | Quick setup and installation | [Installation Guide](Installation-Guide) • [Quick Start](Quick-Start) |
 | **👤 User Guide** | End-user documentation | [Dashboard](User-Guide-Dashboard) • [Projects](User-Guide-Projects) • [Tasks](User-Guide-Tasks) |
 | **👨‍💻 Developer Guide** | Technical documentation | [API Reference](API-Reference) • [Architecture](Architecture) • [Contributing](Contributing) |
-| **🐳 Deployment** | Production deployment guides | [Synology NAS](Deployment-Synology) • [Docker](Deployment-Docker) • [Cloud](Deployment-Cloud) |
+| **🐳 Deployment** | Production deployment guides | [Production Server](Deployment-Production) • [Docker](Deployment-Docker) • [Cloud](Deployment-Cloud) |
 | **🔧 Administration** | System administration | [User Management](Admin-Users) • [Security](Admin-Security) • [Monitoring](Admin-Monitoring) |
 
 ## 🎯 What is ProjectHub-MCP?
@@ -46,8 +46,8 @@ ProjectHub-MCP is a next-generation project management platform that combines:
 
 ### Option 1: One-Click Deployment (Recommended)
 ```bash
-# Deploy to your server (example for Synology NAS)
-ssh -p 2222 username@your-server-ip 'docker run -d --name projecthub-frontend -p 5174:80 --network root_projecthub-network telkombe/projecthub-frontend:synology-v2'
+# Deploy to your server
+ssh username@your-server-ip 'docker run -d --name projecthub-frontend -p 5174:80 --network root_projecthub-network telkombe/projecthub-frontend:latest'
 ```
 
 ### Option 2: Docker Compose

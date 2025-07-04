@@ -1,23 +1,23 @@
-# 🏠 Synology NAS Deployment Guide
+# 🐳 Production Server Deployment Guide
 
-Deploy ProjectHub-MCP to your Synology NAS for a robust, self-hosted project management solution. This guide provides generic deployment instructions that you can adapt to your environment.
+Deploy ProjectHub-MCP to your production server for a robust, self-hosted project management solution. This guide provides deployment instructions for any Docker-enabled server.
 
 ## 🎯 Prerequisites
 
 ### Hardware Requirements
-- **Synology NAS**: DS218+, DS720+, DS920+, or newer
+- **Server Requirements**: Linux server with Docker support
 - **RAM**: Minimum 4GB, recommended 8GB+
 - **Storage**: At least 10GB free space
 - **Docker Package**: Installed from Package Center
 
 ### Network Requirements
-- **SSH Access**: Enabled with port 2222
+- **SSH Access**: Enabled on your server
 - **Available Ports**: 3008 (backend), 5174 (frontend), 5433 (database)
 - **Internet Access**: For Docker image downloads
 
 ### Access Requirements
-- **SSH Credentials**: Your Synology username and SSH port (typically 2222)
-- **Admin Access**: Synology DSM admin privileges
+- **SSH Credentials**: Your server username and SSH port
+- **Admin Access**: Root or sudo privileges
 - **Docker Experience**: Basic familiarity with Docker commands
 
 ## 🚀 Quick Deployment (Recommended)
@@ -26,7 +26,7 @@ Deploy ProjectHub-MCP to your Synology NAS for a robust, self-hosted project man
 This single command deploys the complete, working ProjectHub-MCP stack:
 
 ```bash
-ssh -p 2222 username@your-synology-ip 'docker stop projecthub-backend projecthub-frontend projecthub-postgres 2>/dev/null; docker rm projecthub-backend projecthub-frontend projecthub-postgres 2>/dev/null; docker network create root_projecthub-network 2>/dev/null; docker run -d --name projecthub-postgres -e POSTGRES_USER=projecthub -e POSTGRES_PASSWORD=projecthub_password -e POSTGRES_DB=projecthub_mcp -p 5433:5432 --network root_projecthub-network postgres:15-alpine && docker run -d --name projecthub-backend -p 3008:3001 -e DATABASE_URL=postgresql://projecthub:projecthub_password@projecthub-postgres:5432/projecthub_mcp -e JWT_SECRET=your-secret-key-here -e CORS_ORIGIN="*" --network root_projecthub-network telkombe/projecthub-backend:complete-v4.7.1 && docker run -d --name projecthub-frontend -p 5174:80 --network root_projecthub-network telkombe/projecthub-frontend:synology-v2'
+ssh username@your-server-ip 'docker stop projecthub-backend projecthub-frontend projecthub-postgres 2>/dev/null; docker rm projecthub-backend projecthub-frontend projecthub-postgres 2>/dev/null; docker network create root_projecthub-network 2>/dev/null; docker run -d --name projecthub-postgres -e POSTGRES_USER=projecthub -e POSTGRES_PASSWORD=projecthub_password -e POSTGRES_DB=projecthub_mcp -p 5433:5432 --network root_projecthub-network postgres:15-alpine && docker run -d --name projecthub-backend -p 3008:3001 -e DATABASE_URL=postgresql://projecthub:projecthub_password@projecthub-postgres:5432/projecthub_mcp -e JWT_SECRET=your-secret-key-here -e CORS_ORIGIN="*" --network root_projecthub-network telkombe/projecthub-backend:complete-v4.7.1 && docker run -d --name projecthub-frontend -p 5174:80 --network root_projecthub-network telkombe/projecthub-frontend:latest'
 ```
 
 ### Verification
@@ -94,7 +94,7 @@ docker run -d \
   -p 5174:80 \
   --network root_projecthub-network \
   --restart unless-stopped \
-  telkombe/projecthub-frontend:synology-v2
+  telkombe/projecthub-frontend:latest
 ```
 
 ## 🔧 Configuration Options
@@ -178,7 +178,7 @@ services:
     restart: unless-stopped
 
   frontend:
-    image: telkombe/projecthub-frontend:synology-v2
+    image: telkombe/projecthub-frontend:latest
     container_name: projecthub-frontend
     ports:
       - "5174:80"
@@ -275,7 +275,7 @@ chmod +x /volume1/scripts/projecthub-backup.sh
 ```bash
 # Pull latest images
 docker pull telkombe/projecthub-backend:complete-v4.7.1
-docker pull telkombe/projecthub-frontend:synology-v2
+docker pull telkombe/projecthub-frontend:latest
 
 # Recreate containers
 docker-compose down

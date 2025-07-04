@@ -3,7 +3,7 @@
 ### 🌟 Getting Started
 * [🏠 Home](Home)
 * [📦 Installation Guide](Installation-Guide)
-* [🏠 Synology Deployment](Deployment-Synology)
+* [🐳 Production Deployment](Deployment-Production)
 
 ### 👤 User Guides
 * [🏠 Dashboard Guide](User-Guide-Dashboard)
