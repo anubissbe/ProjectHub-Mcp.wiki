@@ -1,42 +1,29 @@
-## 🚀 ProjectHub-MCP Wiki
+# 🚀 ProjectHub — MCP
 
-### 🌟 Getting Started
-* [🏠 Home](Home)
-* [📦 Installation Guide](Installation-Guide)
-* [🐳 Production Deployment](Deployment-Production)
+## 🎯 Getting Started
+- [🏠 Home](Home)
+- [📦 Installation](Installation-Guide)
+- [🔧 Configuration](Development-Setup)
+- [❓ FAQ](FAQ)
 
-### 👤 User Guides
-* [🏠 Dashboard Guide](User-Guide-Dashboard)
-* [📁 Project Management](User-Guide-Projects)
-* [✅ Task Management](User-Guide-Tasks)
-* [📊 Analytics Guide](User-Guide-Analytics)
+## 📚 User Guides  
+- [🎨 Interface Overview](User-Interface-Overview)
+- [✨ Features](Features)
+- [✅ Task Management](Task-Management)
+- [📁 Project Management](Project-Management)
+- [📊 Analytics](Analytics-Dashboard)
 
-### 👨‍💻 Developer Docs
-* [📡 API Reference](API-Reference)
-* [🏗️ Architecture Overview](Architecture)
-* [🛠️ Development Setup](Development-Setup)
-* [🤝 Contributing Guide](Contributing)
-* [🧪 Testing Guide](Testing)
+## 💻 Development
+- [🏗️ Architecture](Architecture-Overview)
+- [🤖 AI Tools](AI-Development-Tools)
+- [📡 API Docs](API-Documentation)
 
-### 🔧 Administration
-* [👥 User Management](Admin-Users)
-* [🔒 Security Configuration](Admin-Security)
-* [📊 Monitoring & Alerts](Admin-Monitoring)
-* [💾 Backup & Recovery](Admin-Backup)
-
-### 🐳 Deployment
-* [🌐 Deployment Overview](Deployment-Overview)
-* [🐳 Docker Deployment](Deployment-Docker)
-* [☁️ Cloud Deployment](Deployment-Cloud)
-* [🔧 Configuration Guide](Configuration-Guide)
-
-### 🆘 Support
-* [❓ FAQ](FAQ)
-* [🔍 Troubleshooting](Troubleshooting)
-* [📞 Support Channels](Support)
+## 🚀 Deployment
+- [🐳 Production](Production-Deployment)
+- [🔐 Security](Troubleshooting)
 
 ---
 
-**Version**: 4.7.1  
-**Status**: 🟢 Production Ready  
-**Deployment**: Docker-based
+<p align="center" style="color: #ff6500;">
+<strong>🧡 Black & Orange Theme 🧡</strong>
+</p>

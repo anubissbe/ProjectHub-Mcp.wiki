@@ -1,328 +1,270 @@
 # 📦 Installation Guide
 
-This guide will help you install and configure ProjectHub-MCP in various environments. Choose the installation method that best fits your needs.
+<div align="center">
+<img src="https://raw.githubusercontent.com/anubissbe/ProjectHub-Mcp/main/docs/logo.svg" alt="ProjectHub-Mcp Logo" width="300" />
+</div>
 
-## 🎯 Quick Installation (Recommended)
+## 🚀 Quick Start
 
-### Prerequisites
-- Docker and Docker Compose installed
-- At least 2GB RAM available
-- Ports 3008, 5174, and 5433 available
+Get ProjectHub-Mcp running in less than 5 minutes using Docker!
 
-### One-Command Installation
+## Prerequisites
+
+- **Docker** 20.10+ and **Docker Compose** 2.0+
+- **PostgreSQL** 16+ (included in docker-compose or use external)
+- **2GB RAM** minimum, 4GB recommended
+- **Port availability**: 5173 (frontend), 3001 (backend), 5432 (PostgreSQL)
+
+## 🐳 Docker Installation (Recommended)
+
+### Option 1: Complete Stack with PostgreSQL
 ```bash
-# For Production Server
-ssh username@your-server-ip 'docker stop projecthub-backend projecthub-frontend projecthub-postgres 2>/dev/null; docker rm projecthub-backend projecthub-frontend projecthub-postgres 2>/dev/null; docker network create root_projecthub-network 2>/dev/null; docker run -d --name projecthub-postgres -e POSTGRES_USER=projecthub -e POSTGRES_PASSWORD=projecthub_password -e POSTGRES_DB=projecthub_mcp -p 5433:5432 --network root_projecthub-network postgres:15-alpine && docker run -d --name projecthub-backend -p 3008:3001 -e DATABASE_URL=postgresql://projecthub:projecthub_password@projecthub-postgres:5432/projecthub_mcp -e JWT_SECRET=your-secret-key-here -e CORS_ORIGIN="*" --network root_projecthub-network telkombe/projecthub-backend:complete-v4.7.1 && docker run -d --name projecthub-frontend -p 5174:80 --network root_projecthub-network telkombe/projecthub-frontend:latest'
+# Create docker-compose.yml
+cat > docker-compose.yml << 'EOF'
+version: '3.8'
 
-# For Local Development
-git clone https://github.com/anubissbe/ProjectHub-Mcp.git
-cd ProjectHub-Mcp
-docker-compose up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: projecthub
+      POSTGRES_PASSWORD: changeme123
+      POSTGRES_DB: projecthub_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    image: ghcr.io/anubissbe/projecthub-mcp-backend:v4.5.1
+    ports:
+      - "3001:3001"
+    environment:
+      DATABASE_URL: postgresql://projecthub:changeme123@postgres:5432/projecthub_db?schema=project_management
+      NODE_ENV: production
+      CORS_ORIGIN: http://localhost:5173
+      APP_VERSION: 4.5.1
+    depends_on:
+      - postgres
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    image: ghcr.io/anubissbe/projecthub-mcp-frontend:v4.5.1
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  postgres_data:
+EOF
+
+# Start the application
+docker compose up -d
+
+# Access the application
+open http://localhost:5173
 ```
 
-## 🐳 Docker Installation
+### Option 2: Use External PostgreSQL
 
-### Method 1: Using Pre-built Images
-```bash
-# Create network
-docker network create projecthub-network
+If you have PostgreSQL 16+ already running (e.g., on Synology NAS):
 
-# Start PostgreSQL
-docker run -d --name projecthub-postgres \
-  -e POSTGRES_USER=projecthub \
-  -e POSTGRES_PASSWORD=projecthub_password \
-  -e POSTGRES_DB=projecthub_mcp \
-  -p 5433:5432 \
-  --network projecthub-network \
-  postgres:15-alpine
-
-# Start Backend (Complete with all features)
-docker run -d --name projecthub-backend \
-  -p 3008:3001 \
-  -e DATABASE_URL=postgresql://projecthub:projecthub_password@projecthub-postgres:5432/projecthub_mcp \
-  -e JWT_SECRET=your-secret-key-here \
-  -e CORS_ORIGIN="*" \
-  --network projecthub-network \
-  telkombe/projecthub-backend:complete-v4.7.1
-
-# Start Frontend
-docker run -d --name projecthub-frontend \
-  -p 5174:80 \
-  --network projecthub-network \
-  telkombe/projecthub-frontend:latest
-```
-
-### Method 2: Docker Compose
 ```yaml
 # docker-compose.yml
 version: '3.8'
 
 services:
-  postgres:
-    image: postgres:15-alpine
-    container_name: projecthub-postgres
-    environment:
-      POSTGRES_USER: projecthub
-      POSTGRES_PASSWORD: projecthub_password
-      POSTGRES_DB: projecthub_mcp
-    ports:
-      - "5433:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    networks:
-      - projecthub-network
-
   backend:
-    image: telkombe/projecthub-backend:complete-v4.7.1
+    image: ghcr.io/anubissbe/projecthub-mcp-backend:v4.5.1
     container_name: projecthub-backend
+    network_mode: "host"  # Required for Synology
     environment:
-      DATABASE_URL: postgresql://projecthub:projecthub_password@postgres:5432/projecthub_mcp
-      JWT_SECRET: your-secret-key-here
-      CORS_ORIGIN: "*"
-    ports:
-      - "3008:3001"
-    depends_on:
-      - postgres
-    networks:
-      - projecthub-network
+      NODE_ENV: production
+      DATABASE_URL: postgresql://user:pass@your-server-ip:5433/db?schema=project_management
+      CORS_ORIGIN: http://your-server-ip:5173
+      APP_VERSION: 4.5.1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
 
   frontend:
-    image: telkombe/projecthub-frontend:latest
+    image: ghcr.io/anubissbe/projecthub-mcp-frontend:v4.5.1
     container_name: projecthub-frontend
     ports:
-      - "5174:80"
-    depends_on:
-      - backend
-    networks:
-      - projecthub-network
-
-volumes:
-  postgres_data:
-
-networks:
-  projecthub-network:
-    driver: bridge
+      - "5173:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
 ```
 
-Then run:
+### Verify Installation
 ```bash
-docker-compose up -d
-```
+# Check running containers
+docker ps
 
-## 🛠️ Development Installation
+# Check backend health
+curl http://localhost:3001/api/health
 
-### Prerequisites
-- Node.js 18+ and npm
-- PostgreSQL 15+ (or use Docker)
-- Git
+# Check frontend
+curl http://localhost:5173
 
-### Step-by-Step Setup
-```bash
-# 1. Clone the repository
-git clone https://github.com/anubissbe/ProjectHub-Mcp.git
-cd ProjectHub-Mcp
-
-# 2. Install dependencies
-npm install
-
-# 3. Set up environment variables
-cp .env.example .env
-# Edit .env with your configuration
-
-# 4. Start PostgreSQL (if not using Docker)
-# Set up your local PostgreSQL instance
-
-# 5. Start the development environment
-npm run dev
-
-# Or use the development script
-./start.sh --dev
-```
-
-### Environment Configuration
-Create a `.env` file in the root directory:
-```bash
-# Database
-DATABASE_URL=postgresql://projecthub:password@localhost:5433/projecthub_mcp
-
-# Security
-JWT_SECRET=your-super-secure-secret-key-here
-WEBHOOK_SECRET=your-webhook-secret-here
-
-# Server Configuration
-PORT=3008
-CORS_ORIGIN=http://localhost:5174
-
-# Optional: Email Configuration
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_USER=your-email@example.com
-SMTP_PASS=your-app-password
-```
-
-## ☁️ Cloud Deployment
-
-### AWS ECS
-```bash
-# Use the provided AWS ECS task definition
-aws ecs create-service --cluster projecthub --task-definition projecthub-task --service-name projecthub-service
-```
-
-### Google Cloud Run
-```bash
-# Deploy to Cloud Run
-gcloud run deploy projecthub --image telkombe/projecthub-backend:complete-v4.7.1 --platform managed
-```
-
-### DigitalOcean App Platform
-```yaml
-# app.yaml
-name: projecthub-mcp
-services:
-- name: backend
-  image:
-    registry_type: DOCKER_HUB
-    repository: telkombe/projecthub-backend
-    tag: complete-v4.7.1
-  instance_count: 1
-  instance_size_slug: basic-xxs
-  envs:
-  - key: DATABASE_URL
-    value: ${db.DATABASE_URL}
-  - key: JWT_SECRET
-    value: ${JWT_SECRET}
-
-databases:
-- name: projecthub-db
-  engine: PG
-  version: "15"
+# View logs
+docker compose logs -f
 ```
 
 ## 🔧 Configuration
 
-### Database Setup
-```sql
--- Create database and user
-CREATE DATABASE projecthub_mcp;
-CREATE USER projecthub WITH ENCRYPTED PASSWORD 'projecthub_password';
-GRANT ALL PRIVILEGES ON DATABASE projecthub_mcp TO projecthub;
+### Required Environment Variables
+
+#### Backend
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `DATABASE_URL` | PostgreSQL connection string | `postgresql://user:pass@host:5432/db?schema=project_management` |
+| `NODE_ENV` | Environment mode | `production` |
+| `CORS_ORIGIN` | Frontend URL | `http://localhost:5173` |
+| `PORT` | Backend port (optional) | `3001` |
+
+#### Frontend
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `VITE_API_URL` | Backend API endpoint | `http://localhost:3001/api` |
+| `VITE_WS_URL` | WebSocket endpoint | `ws://localhost:3001` |
+
+> **Note**: Frontend variables are build-time only. Pre-built images use `http://localhost:3001`.
+
+## 🏗️ Development Setup
+
+For local development with hot-reload:
+
+```bash
+# 1. Clone repository
+git clone https://github.com/anubissbe/ProjectHub-Mcp.git
+cd ProjectHub-Mcp
+
+# 2. Install dependencies
+npm install -g pnpm  # Optional: use pnpm for faster installs
+cd frontend && npm install
+cd ../backend && npm install
+
+# 3. Set up PostgreSQL
+docker run -d \
+  --name projecthub-postgres \
+  -e POSTGRES_USER=projecthub \
+  -e POSTGRES_PASSWORD=devpassword \
+  -e POSTGRES_DB=projecthub_db \
+  -p 5432:5432 \
+  postgres:16-alpine
+
+# 4. Configure environment
+# Backend
+echo "DATABASE_URL=postgresql://projecthub:devpassword@localhost:5432/projecthub_db?schema=project_management
+NODE_ENV=development
+PORT=3001
+CORS_ORIGIN=http://localhost:5173" > backend/.env
+
+# Frontend
+echo "VITE_API_URL=http://localhost:3001/api
+VITE_WS_URL=ws://localhost:3001" > frontend/.env
+
+# 5. Start development servers
+# Terminal 1
+cd backend && npm run dev
+
+# Terminal 2
+cd frontend && npm run dev
+
+# Access at http://localhost:5173
 ```
 
-### Environment Variables
-| Variable | Description | Required | Default |
-|----------|-------------|----------|---------|
-| `DATABASE_URL` | PostgreSQL connection string | Yes | - |
-| `JWT_SECRET` | Secret for JWT token signing | Yes | - |
-| `PORT` | Backend server port | No | 3001 |
-| `CORS_ORIGIN` | Allowed CORS origins | No | * |
-| `SMTP_HOST` | Email server host | No | - |
-| `SMTP_PORT` | Email server port | No | 587 |
-| `SMTP_USER` | Email username | No | - |
-| `SMTP_PASS` | Email password | No | - |
+## 🚀 Container Registries
 
-### Security Configuration
+Pre-built images are available from:
+
+### GitHub Container Registry
 ```bash
-# Generate secure JWT secret
-openssl rand -hex 32
+docker pull ghcr.io/anubissbe/projecthub-mcp-frontend:latest
+docker pull ghcr.io/anubissbe/projecthub-mcp-backend:latest
+```
 
-# Generate webhook secret
-openssl rand -hex 16
+### Docker Hub
+```bash
+docker pull anubissbe/projecthub-mcp-frontend:latest
+docker pull anubissbe/projecthub-mcp-backend:latest
 ```
 
 ## ✅ Verification
 
-### Health Checks
+After installation, verify everything is working:
+
 ```bash
+# Check running containers
+docker ps
+
 # Check backend health
-curl http://localhost:3008/health
+curl http://localhost:3001/api/health
 
 # Check frontend
-curl http://localhost:5174/
+curl http://localhost:5173
 
-# Check database connection
-docker exec projecthub-postgres pg_isready -U projecthub
+# View logs
+docker compose logs -f
 ```
 
-### Access the Application
-1. **Frontend**: http://localhost:5174
-2. **Backend API**: http://localhost:3008
-3. **Database**: localhost:5433
+## 🔒 Security Considerations
 
-### Default Credentials
-- **Admin**: admin@projecthub.com / admin123
-- **Developer**: developer@projecthub.com / dev123
+1. **Change default passwords** in production
+2. **Use HTTPS** with proper certificates
+3. **Configure firewall** to restrict database access
+4. **Set strong DATABASE_URL** credentials
+5. **Use secrets management** for sensitive data
 
-## 🔍 Troubleshooting
+## 🆘 Common Issues
 
-### Common Issues
+### Cannot connect to database
+- Ensure PostgreSQL is version 16+
+- Check network connectivity
+- Verify credentials and database exists
+- For Synology: use `network_mode: "host"`
 
-#### Port Already in Use
+### CORS errors
+- Ensure `CORS_ORIGIN` matches frontend URL exactly
+- Include protocol (http/https) and port
+
+### Port conflicts
 ```bash
-# Check what's using the port
-sudo lsof -i :5174
-sudo lsof -i :3008
+# Find what's using ports
+lsof -i :5173
+lsof -i :3001
+lsof -i :5432
 
-# Kill the process if needed
-sudo kill -9 <PID>
+# Or change ports in docker-compose.yml
 ```
 
-#### Database Connection Issues
-```bash
-# Check PostgreSQL logs
-docker logs projecthub-postgres
+## 📚 Next Steps
 
-# Test connection
-psql -h localhost -p 5433 -U projecthub -d projecthub_mcp
-```
-
-#### Frontend Not Loading
-```bash
-# Check frontend logs
-docker logs projecthub-frontend
-
-# Verify nginx configuration
-docker exec projecthub-frontend cat /etc/nginx/conf.d/default.conf
-```
-
-#### Authentication Issues
-```bash
-# Check JWT secret is set
-echo $JWT_SECRET
-
-# Verify backend logs
-docker logs projecthub-backend
-```
-
-### Performance Optimization
-```bash
-# Increase PostgreSQL memory (if using Docker)
-docker run -d --name projecthub-postgres \
-  -e POSTGRES_USER=projecthub \
-  -e POSTGRES_PASSWORD=projecthub_password \
-  -e POSTGRES_DB=projecthub_mcp \
-  -p 5433:5432 \
-  --memory=1g \
-  --cpus=0.5 \
-  postgres:15-alpine -c shared_buffers=256MB -c max_connections=200
-```
-
-## 📋 Next Steps
-
-After successful installation:
-
-1. **Configure Users**: Visit [User Management](Admin-Users) guide
-2. **Set Up Projects**: See [Project Management](User-Guide-Projects) guide  
-3. **Explore Analytics**: Check [Analytics Guide](User-Guide-Analytics)
-4. **Configure Security**: Review [Security Configuration](Admin-Security)
-5. **Set Up Monitoring**: See [Monitoring Guide](Admin-Monitoring)
-
-## 🆘 Need Help?
-
-- **📚 Documentation**: Browse other wiki pages
-- **🐛 Issues**: [GitHub Issues](https://github.com/anubissbe/ProjectHub-Mcp/issues)
-- **💬 Discussions**: [GitHub Discussions](https://github.com/anubissbe/ProjectHub-Mcp/discussions)
-- **🔒 Security**: See [Security Policy](https://github.com/anubissbe/ProjectHub-Mcp/security/policy)
+- [User Interface Overview](User-Interface-Overview) - Learn the UI
+- [Project Management](Project-Management) - Create your first project
+- [Task Management](Task-Management) - Organize tasks
+- [Production Deployment](Production-Deployment) - Deploy to production
 
 ---
 
-**Last Updated**: July 3, 2025 • **Version**: 4.7.1
+<div align="center">
+
+**Need help?** Create an [issue](https://github.com/anubissbe/ProjectHub-Mcp/issues) or check the [FAQ](FAQ)
+
+</div>
