@@ -1,6 +1,6 @@
 # 🏠 Synology NAS Deployment Guide
 
-Deploy ProjectHub-MCP to your Synology NAS for a robust, self-hosted project management solution. This guide covers the complete deployment process with tested configurations.
+Deploy ProjectHub-MCP to your Synology NAS for a robust, self-hosted project management solution. This guide provides generic deployment instructions that you can adapt to your environment.
 
 ## 🎯 Prerequisites
 
@@ -16,7 +16,7 @@ Deploy ProjectHub-MCP to your Synology NAS for a robust, self-hosted project man
 - **Internet Access**: For Docker image downloads
 
 ### Access Requirements
-- **SSH Credentials**: Username `Bert`, port `2222`
+- **SSH Credentials**: Your Synology username and SSH port (typically 2222)
 - **Admin Access**: Synology DSM admin privileges
 - **Docker Experience**: Basic familiarity with Docker commands
 
@@ -26,7 +26,7 @@ Deploy ProjectHub-MCP to your Synology NAS for a robust, self-hosted project man
 This single command deploys the complete, working ProjectHub-MCP stack:
 
 ```bash
-ssh -p 2222 Bert@192.168.1.24 'docker stop projecthub-backend projecthub-frontend projecthub-postgres 2>/dev/null; docker rm projecthub-backend projecthub-frontend projecthub-postgres 2>/dev/null; docker network create root_projecthub-network 2>/dev/null; docker run -d --name projecthub-postgres -e POSTGRES_USER=projecthub -e POSTGRES_PASSWORD=projecthub_password -e POSTGRES_DB=projecthub_mcp -p 5433:5432 --network root_projecthub-network postgres:15-alpine && docker run -d --name projecthub-backend -p 3008:3001 -e DATABASE_URL=postgresql://projecthub:projecthub_password@projecthub-postgres:5432/projecthub_mcp -e JWT_SECRET=your-secret-key-here -e CORS_ORIGIN="*" --network root_projecthub-network telkombe/projecthub-backend:complete-v4.7.1 && docker run -d --name projecthub-frontend -p 5174:80 --network root_projecthub-network telkombe/projecthub-frontend:synology-v2'
+ssh -p 2222 username@your-synology-ip 'docker stop projecthub-backend projecthub-frontend projecthub-postgres 2>/dev/null; docker rm projecthub-backend projecthub-frontend projecthub-postgres 2>/dev/null; docker network create root_projecthub-network 2>/dev/null; docker run -d --name projecthub-postgres -e POSTGRES_USER=projecthub -e POSTGRES_PASSWORD=projecthub_password -e POSTGRES_DB=projecthub_mcp -p 5433:5432 --network root_projecthub-network postgres:15-alpine && docker run -d --name projecthub-backend -p 3008:3001 -e DATABASE_URL=postgresql://projecthub:projecthub_password@projecthub-postgres:5432/projecthub_mcp -e JWT_SECRET=your-secret-key-here -e CORS_ORIGIN="*" --network root_projecthub-network telkombe/projecthub-backend:complete-v4.7.1 && docker run -d --name projecthub-frontend -p 5174:80 --network root_projecthub-network telkombe/projecthub-frontend:synology-v2'
 ```
 
 ### Verification

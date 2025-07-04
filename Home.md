@@ -46,8 +46,8 @@ ProjectHub-MCP is a next-generation project management platform that combines:
 
 ### Option 1: One-Click Deployment (Recommended)
 ```bash
-# Deploy to Synology NAS with all fixes
-ssh -p 2222 Bert@192.168.1.24 'docker run -d --name projecthub-frontend -p 5174:80 --network root_projecthub-network telkombe/projecthub-frontend:synology-v2'
+# Deploy to your server (example for Synology NAS)
+ssh -p 2222 username@your-server-ip 'docker run -d --name projecthub-frontend -p 5174:80 --network root_projecthub-network telkombe/projecthub-frontend:synology-v2'
 ```
 
 ### Option 2: Docker Compose
@@ -66,9 +66,9 @@ cd ProjectHub-Mcp
 
 ## 🌐 Live Demo
 
-**Production Instance**: [http://192.168.1.24:5174](http://192.168.1.24:5174)
+**Example Production Setup**: http://your-server-ip:5174
 
-**Demo Credentials**:
+**Default Credentials**:
 - **Admin**: admin@projecthub.com / admin123
 - **Developer**: developer@projecthub.com / dev123
 
@@ -109,7 +109,7 @@ cd ProjectHub-Mcp
 | **Version** | ![Version](https://img.shields.io/badge/Version-4.7.1-blue.svg) | Latest stable release |
 | **Security** | ✅ Secure | No active vulnerabilities |
 | **Tests** | ✅ Passing | All automated tests green |
-| **Deployment** | ✅ Production Ready | Running at http://192.168.1.24:5174 |
+| **Deployment** | ✅ Production Ready | Docker-based deployment |
 
 ## 🗺️ Navigation Tips
 

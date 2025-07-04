@@ -39,4 +39,4 @@
 
 **Version**: 4.7.1  
 **Status**: 🟢 Production Ready  
-**Live Demo**: [http://192.168.1.24:5174](http://192.168.1.24:5174)
+**Deployment**: Docker-based
